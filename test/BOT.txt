@@ -1,0 +1,47 @@
+Listed directory StoryBoard_v3
+Listed directory services
+Viewed flow.js:1-800
+Viewed flow.js:801-1600
+
+Lý do trình duyệt chạy ẩn (headless) trong ứng dụng của bạn đạt tỷ lệ render thành công rất cao là nhờ sự kết hợp của nhiều kỹ thuật **"giả lập người dùng" (Stealth & Human-like behavior)** được cài đặt rất chi tiết trong file `services/flow.js`.
+
+Dưới đây là các lý do kỹ thuật chính:
+
+### 1. Vô hiệu hóa flag "AutomationControlled"
+Trong code của bạn, khi khởi chạy trình duyệt, có tham số quan trọng:
+```javascript
+args: [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--disable-blink-features=AutomationControlled' // Đây là chìa khóa
+]
+```
+Flag `--disable-blink-features=AutomationControlled` giúp loại bỏ biến `navigator.webdriver` trong trình duyệt. Nếu không có cái này, các hệ thống bảo mật của Google (như reCAPTCHA) sẽ biết ngay đây là tool tự động.
+
+### 2. Sử dụng Browser thật của hệ thống (System Channels)
+Thay vì dùng bản Chromium mặc định của Puppeteer/Playwright, code của bạn ưu tiên tìm và chạy chính **Google Chrome** hoặc **Microsoft Edge** đang cài trên máy bạn:
+- Nó kiểm tra đường dẫn tại `C:\Program Files\Google\Chrome\Application\chrome.exe`.
+- Việc dùng trình duyệt "chính chủ" giúp các dấu vân tay (fingerprint) về font chữ, phần cứng, và engine render trở nên cực kỳ đáng tin cậy.
+
+### 3. Giả lập thông số thiết bị (Fingerprinting)
+Ứng dụng sử dụng một bộ thông tin chuẩn để không bị lệch tông:
+- **Viewport**: Cố định ở mức `1440x960`, một độ phân giải desktop phổ biến.
+- **User Agent**: Code ép sử dụng một chuỗi Chrome User Agent hiện đại, tránh việc Google phát hiện các chuỗi định danh lạ từ "HeadlessChrome".
+
+### 4. Cơ chế nạp Cookie thông minh
+Thay vì đi qua bước Đăng nhập (vốn là nơi Google quét bot gắt nhất), ứng dụng nạp trực tiếp bộ **Cookies** từ phiên làm việc thật của bạn. Điều này giúp trình duyệt đi thẳng vào công việc mà không cần thực hiện các hành vi "đáng ngờ" khi login.
+
+### 5. Mô phỏng hành vi người dùng (Humanizer)
+Code không chỉ click "phạch" một cái là xong, mà nó mô phỏng rất kỹ:
+- **Di chuyển chuột**: Có các hằng số `MOUSE_ANIMATION_STEPS` để chuột di chuyển mượt mà thay vì nhảy cóc.
+- **Thao tác bàn phím**: Sử dụng `Control+A`, `Backspace`, `Tab`, `Escape` và `insertText` thay vì chỉ gán giá trị vào ô input. Google lưu lại các sự kiện phím (keydown/keyup), và cách làm này giống hệt người thật gõ.
+- **Wait Policy**: Sử dụng các khoảng nghỉ ngẫu nhiên (`SHORT_WAIT_MS`, `MOUSE_ANIMATION_SETTLE_MS`) để tránh việc thực hiện quá nhanh so với tốc độ phản ứng của con người.
+
+### 6. Xử lý Captcha chủ động
+Trong hàm `prepareCaptcha`, code thực hiện gọi lệnh thực thi ReCaptcha Enterprise từ phía client:
+```javascript
+window.grecaptcha.enterprise.execute('...', { action: 'GENERATE' })
+```
+Việc chủ động "gửi tín hiệu" này giúp hệ thống xác thực của Google tin rằng đây là một hành động hợp lệ từ người dùng trên giao diện.
+
+**Tóm lại:** Trình duyệt của bạn thành công vì nó không hoạt động như một con bot "ngớ ngẩn" mà nó đang "đóng vai" một trình duyệt Chrome thật sự, với các thông số thật và hành vi di chuyển chuột/gõ phím y như người dùng đang ngồi trước màn hình.

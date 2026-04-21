@@ -1,0 +1,88 @@
+{
+  "scenograph": {
+    "scene": {
+      "setting": {
+        "description": "Cảnh 3 diễn ra tại khu cắm trại ban đêm trên ngọn đồi cỏ xanh, dưới bầu trời đầy sao và mặt trăng lưỡi liềm, kế thừa bối cảnh của Cảnh 2. Tâm điểm là đống lá khô đã bắt đầu cháy thành một ngọn lửa nhỏ, ấm áp.",
+        "sky_description": "Bầu trời đêm sâu thẳm, rực rỡ với hàng nghìn ngôi sao lấp lánh và mặt trăng lưỡi liềm tỏa sáng dịu nhẹ.",
+        "foreground_description": "Ngọn đồi cỏ xanh dốc nhẹ. Trung tâm là đống lá khô nhỏ đang cháy, lửa bùng lên nhẹ và phát sáng ấm áp. Gần đó là những tảng đá nhỏ và thảm thực vật nhiệt đới.",
+        "characters_positions": {
+          "Terry": "Pterodactyl màu cam hồng, đậu trên tảng đá bên trái, nhìn xuống ngọn lửa và nhóm bạn.",
+          "Spike": "Stegosaurus màu xanh lam nhạt, ngồi bên cạnh Terry trên tảng đá, nhìn chằm chằm vào ngọn lửa.",
+          "Rexy": "T-Rex màu xanh lá cây, đứng giữa Spike và Luna, ngơ ngác nhìn ngọn lửa.",
+          "Luna": "Triceratops màu tím, ngồi bên phải Rexy, ánh mắt ngạc nhiên chuyển sang vui vẻ."
+        }
+          },
+      "characters": [
+        {
+          "name": "Terry",
+          "description": "Pterodactyl nhỏ màu cam hồng, đôi cánh màng lớn, mỏ nhọn.",
+          "pose": "Đậu trên tảng đá lớn, cánh gấp một nửa, đầu cúi xuống nhìn lửa.",
+          "expression": "Ngạc nhiên, hơi sợ hãi ban đầu, sau đó tò mò."
+        },
+        {
+          "name": "Luna",
+          "description": "Triceratops nhỏ màu tím, ba sừng nhỏ, diềm cổ đặc trưng.",
+          "pose": "Ngồi trên cỏ, hai chân trước hơi giơ lên, cơ thể hơi ngả về phía sau.",
+          "expression": "Hốt hoảng ban đầu, sau đó bật cười khúc khích."
+        },
+        {
+          "name": "Rexy",
+          "description": "T-Rex nhỏ màu xanh lá cây, hàm răng nhỏ, tay ngắn.",
+          "pose": "Đứng giữa, tay hơi gập lại trước ngực, đầu hơi nghiêng, một chân hơi nhấc lên.",
+          "expression": "Ngượng ngùng, bối rối, xoa đầu."
+        },
+        {
+          "name": "Spike",
+          "description": "Stegosaurus nhỏ màu xanh lam nhạt, hàng vây lưng và đuôi sừng.",
+          "pose": "Ngồi trên tảng đá bên cạnh Terry, miệng hơi há ra.",
+          "expression": "Ngạc nhiên, sau đó mỉm cười nhẹ khi thổi."
+        }
+          ],
+      "lighting": "Nguồn sáng kép. Ánh sáng bạc lạnh từ mặt trăng và ánh sáng vàng ấm từ ngọn lửa nhỏ bùng lên ở trung tâm. Ánh lửa hắt lên khuôn mặt các chú khủng long, tạo bóng đổ.",
+      "effects": [
+        "Ngọn lửa nhỏ bùng lên từ đống lá khô.",
+        "Làn khói mỏng nhẹ bay lên từ ngọn lửa.",
+        "Tia lửa nhỏ bắn ra từ ngọn lửa.",
+        "Ánh sáng lửa nhấp nháy trên cảnh vật và nhân vật.",
+        "Một vài sao băng nhỏ vẫn lướt qua trên bầu trời xa."
+          ],
+      "audio": {
+        "ambient": "Tiếng gió đêm hiu hiu, tiếng dế kêu rả rích nhẹ nhàng.",
+        "sound_effects": [
+          "Tiếng bùng lửa nhẹ.",
+          "Tiếng lá khô lách tách.",
+          "Tiếng thổi nhẹ của Spike."
+        ],
+        "dialogue": [
+          {
+            "character": "Terry",
+            "voice_acting": "Thảng thốt, kêu lên.",
+            "line_vn": "Ối! Sao băng đậu xuống đất rồi!"
+          },
+          {
+            "character": "Luna",
+            "voice_acting": "Hốt hoảng chuyển sang cười khúc khích.",
+            "line_vn": "Không phải sao đâu, là lửa thật đấy!"
+          },
+          {
+            "character": "Rexy",
+            "voice_acting": "Ngượng ngùng, bối rối.",
+            "line_vn": "Ơ… có lẽ tớ chạy nhanh quá, gió tạt luôn cả đống lá!"
+          },
+          {
+            "character": "Spike",
+            "voice_acting": "Mệt mỏi, vừa thổi vừa cười.",
+            "line_vn": "Cơn mưa sao băng của tụi mình… hơi nóng nhỉ?"
+          }
+        ],
+        "music": "Nhẹ nhàng, ấm áp."
+      },
+      "motion": {
+        "camera": "Camera cận cảnh trung tâm, hơi dịch chuyển sang phải để bao quát bốn chú khủng long. Ổn định.",
+        "character_animation": "Terry đậu, đầu cử động linh hoạt. Luna chuyển đổi từ biểu cảm sợ hãi sang cười khúc khích. Rexy ngượng ngùng, tay xoa đầu. Spike ngồi ổn định, miệng cử động thổi nhẹ. Ngọn lửa nhấp nháy."
+      },
+      "style": "Hoạt hình 3D kỹ thuật số chất lượng cao, thân thiện, dễ thương, đầy màu sắc, ánh sáng chân thực.",
+      "duration": "8 giây"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.browser-profile/
+output/
+temp/
+scratch/
+.env
+*.log
+dist/
+.DS_Store
+Thumbs.db

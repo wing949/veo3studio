@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lumina Studio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-yellow": "#f97316",
+                        "dark-bg": "#0f172a",
+                        "surface-dark": "#1e293b",
+                        "border-color": "#334155"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-sans text-white overflow-hidden h-screen flex flex-col;
+                background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+        }
+        .sidebar-label {
+            @apply text-[11px] font-bold text-white/80 uppercase tracking-[0.1em] flex items-center gap-2 pb-2;
+        }
+        .input-label {
+            @apply text-[10px] font-bold text-white/70 uppercase tracking-tight mb-1 block h-3.5 leading-4 whitespace-nowrap overflow-hidden text-ellipsis;
+        }
+        .technical-input {
+            @apply w-full h-10 bg-black/40 border border-white/10 rounded-lg px-3 text-[12px] font-medium text-white placeholder:text-white/20 focus:border-primary-yellow/40 focus:ring-0 outline-none transition-all;
+            color-scheme: dark;
+        }
+        .setting-grid {
+            @apply grid grid-cols-2 gap-2 items-start;
+        }
+        .setting-field {
+            @apply flex flex-col mb-1.5;
+        }
+        .btn {
+            @apply px-4 h-11 text-[11px] font-bold uppercase tracking-wider transition-all rounded-lg flex items-center justify-center gap-2 shrink-0;
+        }
+        .btn-solid {
+            @apply bg-white/5 hover:bg-white/10 text-white/80 border border-white/5 hover:border-white/10 shadow-lg;
+        }
+        .btn-primary {
+            @apply bg-primary-yellow hover:bg-orange-600 text-white shadow-xl;
+        }
+        .unified-card {
+            @apply border border-white/[0.05] rounded-2xl bg-surface-dark/60 backdrop-blur-md overflow-hidden h-full min-h-0 flex flex-col shadow-2xl;
+        }
+        .module-section {
+            @apply px-4 py-2.5;
+        }
+        .cookie-input {
+            @apply w-full h-10 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-[11px] text-white placeholder:text-white/20 font-mono resize-none overflow-hidden focus:border-primary-yellow/40 focus:ring-0 outline-none transition-all;
+        }
+        .cookie-input-row {
+            @apply flex items-center gap-2 py-0.5;
+        }
+        .status-badge {
+            @apply w-full h-[46px] text-[8px] font-bold px-2 rounded text-center border uppercase tracking-[0.12em] flex items-center justify-center shrink-0 whitespace-nowrap overflow-hidden text-ellipsis;
+        }
+        .action-icon {
+            @apply w-7 h-7 flex items-center justify-center rounded text-white/40 hover:text-primary-yellow hover:bg-white/5 transition-all;
+        }
+        .action-icon .material-symbols-outlined {
+            @apply text-[18px];
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body>
+    <header class="h-16 border-b border-border-color bg-surface-dark flex items-center justify-between px-6 shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-primary-yellow rounded-xl flex items-center justify-center shadow-lg">
+                <span class="material-symbols-outlined text-white text-[22px]">settings_input_component</span>
+            </div>
+            <div class="flex flex-col">
+                <h1 class="text-[14px] font-black tracking-[0.2em] uppercase text-white">Lumina Studio</h1>
+                <p class="text-[9px] font-bold text-white/30 uppercase tracking-[0.1em]">AI Architecture Visualization</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex flex-1 overflow-hidden p-6 gap-6">
+        <aside class="w-[440px] flex flex-col shrink-0 min-h-0 overflow-hidden">
+            <div class="unified-card overflow-hidden h-full">
+                <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2">
+                <section class="module-section">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-primary-yellow flex items-center justify-center text-white font-bold text-sm shadow-lg shrink-0">1</div>
+                        <h2 class="text-white font-bold text-[15px]">Thiết Lập Thông Số</h2>
+                    </div>
+                    
+                    <div class="sidebar-label justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[16px]">person</span>
+                            Tài khoản Flow
+                        </div>
+                        <button id="toggleCookieInputBtn" class="text-white/40 hover:text-primary-yellow transition-colors" title="Thêm ô cookie">
+                            <span class="material-symbols-outlined text-[18px]">add</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col gap-2 max-h-[108px] overflow-y-auto pr-1 hidden" id="accountListContainer"></div>
+
+                    <div class="space-y-2 mt-2" id="cookieInputArea">
+                        <div class="space-y-1.5 max-h-[148px] overflow-y-auto pr-1" id="cookieInputsContainer">
+                            <div class="cookie-input-row">
+                                <textarea class="cookie-input cookie-json-input" id="cookieInput" placeholder="Cookie 1 | Dán JSON cookie hoặc chuỗi cookie vào đây..."></textarea>
+                                <button class="cookie-remove-btn w-9 h-9 shrink-0 flex items-center justify-center rounded border border-white/10 bg-black/20 text-white/20 hover:text-red-400 hover:border-red-400/20 transition-colors hidden" type="button" title="Xóa ô cookie">
+                                    <span class="material-symbols-outlined text-[16px] pointer-events-none">close</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="w-full btn btn-solid" id="loginBtn">
+                            <span class="material-symbols-outlined text-[16px]">login</span>
+                            Đăng nhập Flow
+                        </button>
+                    </div>
+                </section>
+
+                <section class="module-section border-t border-white/5">
+                    <div class="sidebar-label">
+                        <span class="material-symbols-outlined text-[16px]">folder_open</span>
+                        Thư mục lưu video
+                    </div>
+                    <div class="h-10 flex items-center gap-2 bg-black/60 border border-white/5 px-2 rounded-lg">
+                        <div class="text-[11px] font-mono text-primary-yellow/80 break-all flex-1" id="outputPath">./output</div>
+                        <button class="text-white/40 hover:text-primary-yellow transition-colors" id="selectFolderBtn" title="Chọn thư mục lưu">
+                            <span class="material-symbols-outlined text-[20px]">folder_open</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="module-section border-t border-white/5">
+                    <div class="sidebar-label">
+                        <span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                        Dự án
+                    </div>
+                    <div class="h-10 flex items-center gap-2 bg-black/60 border border-white/5 px-2 rounded-lg">
+                        <div class="text-[11px] font-mono text-primary-yellow/80 break-all flex-1" id="projectName"></div>
+                        <button class="text-white/40 hover:text-primary-yellow transition-colors" id="regenerateProjectBtn" title="Tạo mã dự án mới">
+                            <span class="material-symbols-outlined text-[20px]">autorenew</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="module-section border-t border-white/5">
+                    <div class="flex items-center justify-between">
+                        <div class="sidebar-label mb-0">
+                            <span class="material-symbols-outlined text-[16px]">description</span>
+                            Nhập prompt
+                        </div>
+                        <button class="text-white/40 hover:text-primary-yellow transition-colors" id="importPromptBtn" title="Nhập prompt từ file txt">
+                            <span class="material-symbols-outlined text-[20px]">upload</span>
+                        </button>
+                        <input type="file" id="importPromptInput" accept=".txt" class="hidden" />
+                    </div>
+                    <div class="flex flex-col gap-2 mt-2">
+                        <textarea class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 min-h-[92px] resize-none text-[11px] text-white placeholder:text-white/20 focus:border-primary-yellow/40 focus:ring-0 outline-none transition-all" id="promptInput" placeholder="Nhập prompt. Mỗi block cách nhau một dòng trống sẽ tạo thành một scene riêng..."></textarea>
+                        <button class="w-full btn btn-solid" id="generateBtn">
+                            <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                            Tạo cảnh quay
+                        </button>
+                    </div>
+                </section>
+
+                <section class="module-section border-t border-white/5">
+                    <div class="sidebar-label">
+                        <span class="material-symbols-outlined text-[16px]">tune</span>
+                        Thiết lập Flow
+                    </div>
+                    <div class="setting-grid">
+                        <div class="setting-field">
+                            <label class="input-label">Mô hình</label>
+                            <select class="technical-input bg-zinc-900 border-white/10 appearance-none" id="modelSelect">
+                                <option value="veo3-lite">Veo 3.1 Lite</option>
+                                <option value="veo3-fast" selected>Veo 3.1 Fast</option>
+                                <option value="veo3-quality">Veo 3.1 Quality</option>
+                            </select>
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Giọng thoại</label>
+                            <select class="technical-input bg-zinc-900 border-white/10 appearance-none" id="voiceSelect">
+                                <option value="">Không dùng</option>
+                                <option value="Andrew">Andrew</option>
+                                <option value="Avery">Avery</option>
+                                <option value="Aria">Aria</option>
+                                <option value="Atlas">Atlas</option>
+                                <option value="Nova">Nova</option>
+                                <option value="Sage">Sage</option>
+                            </select>
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Số lượng video</label>
+                            <select class="technical-input bg-zinc-900 border-white/10 appearance-none" id="quantitySelect">
+                                <option value="1">1 video</option>
+                                <option value="2">2 video</option>
+                                <option value="3">3 video</option>
+                                <option value="4">4 video</option>
+                            </select>
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Tỷ lệ khung hình</label>
+                            <select class="technical-input bg-zinc-900 border-white/10 appearance-none" id="aspectSelect">
+                                <option value="16:9">16:9 (Ngang)</option>
+                                <option value="9:16">9:16 (Dọc)</option>
+                            </select>
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Gỡ lỗi Flow</label>
+                            <div class="technical-input h-10 !min-h-0 flex items-center justify-between gap-3 py-0">
+                                <div class="flex-1 min-w-0 text-[11px] leading-none text-white/85 whitespace-nowrap overflow-hidden text-ellipsis">
+                                    Mở trình duyệt debug
+                                </div>
+                                <input class="h-4 w-4 rounded border-white/20 bg-black/40 text-primary-yellow focus:ring-primary-yellow/20 accent-primary-yellow" type="checkbox" id="debugModeToggle" />
+                            </div>
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Luồng xử lý</label>
+                            <input class="technical-input bg-zinc-900 border-white/10" type="number" value="10" min="1" max="10" id="renderThreads" />
+                        </div>
+                        <div class="setting-field">
+                            <label class="input-label">Độ trễ submit (giây)</label>
+                            <input class="technical-input bg-zinc-900 border-white/10" type="number" value="2" step="1" id="renderDelay" />
+                        </div>
+                    </div>
+                </section>
+                </div>
+
+                <div class="px-6 pt-2 pb-3 border-t border-white/5 shrink-0 bg-surface-dark">
+                    <button class="w-full btn btn-primary" id="exportBtn">
+                        <span class="material-symbols-outlined text-[16px]">movie_creation</span>
+                        Tạo video
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <section class="flex-1 flex flex-col min-h-0 gap-6">
+            <div class="flex-1 flex flex-col overflow-hidden unified-card shadow-2xl">
+                <div class="px-6 py-6 flex items-center justify-between shrink-0 border-b border-white/[0.05]">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-primary-yellow flex items-center justify-center text-white font-bold text-sm shadow-lg shrink-0">2</div>
+                        <div>
+                            <h2 class="text-[15px] font-bold text-white">Danh sách cảnh quay</h2>
+                            <p class="text-[9px] font-mono text-white/30 uppercase mt-0.5 tracking-widest">Hàng đợi xử lý thông minh</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-end mr-4">
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="text-[9px] font-bold text-white/40 uppercase">Tiến độ tổng</span>
+                                <span class="text-[10px] font-mono font-bold text-primary-yellow" id="overallProgressText">0%</span>
+                            </div>
+                            <div class="w-32 h-1.5 bg-white/5 rounded-full overflow-hidden shadow-inner border border-white/5">
+                                <div class="h-full bg-primary-yellow transition-all duration-500 shadow-[0_0_10px_rgba(249,115,22,0.3)]" id="overallProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button class="w-9 h-9 flex items-center justify-center bg-white/5 border border-white/10 rounded hover:bg-white/10 hover:border-white/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="pauseBtn" title="Tạm dừng" disabled>
+                            <span class="material-symbols-outlined text-white/50 text-[18px]">pause</span>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center bg-white/5 border border-white/10 rounded hover:bg-white/10 hover:border-white/20 transition-colors hidden disabled:opacity-40 disabled:cursor-not-allowed" id="resumeBtn" title="Tiếp tục" disabled>
+                            <span class="material-symbols-outlined text-primary-yellow text-[18px]">play_arrow</span>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center bg-white/5 border border-white/10 rounded hover:bg-red-500/20 hover:border-red-500/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" id="stopJobBtn" title="Dừng hẳn" disabled>
+                            <span class="material-symbols-outlined text-red-500/80 text-[18px]">stop</span>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center bg-white/5 border border-white/10 rounded hover:bg-red-500/20 hover:border-red-500/30 transition-colors" id="deleteSelectedScenesBtn" title="Xóa các scene đã chọn">
+                            <span class="material-symbols-outlined text-red-500/80 text-[18px]">delete</span>
+                        </button>
+                        <button class="w-9 h-9 flex items-center justify-center bg-white/5 border border-white/10 rounded hover:bg-primary-yellow/10 hover:border-primary-yellow/30 transition-colors" id="addSceneBtn" title="Thêm scene mới">
+                            <span class="material-symbols-outlined text-primary-yellow text-[20px]">add</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 flex flex-col overflow-x-auto overflow-y-hidden custom-scrollbar relative">
+                    <div style="min-width: 1100px;" class="flex flex-col absolute inset-0">
+                        <div class="bg-black/40 px-4 py-3 text-[10px] font-bold text-white/50 border-b border-white/[0.05] uppercase tracking-[0.12em] shrink-0" style="display: grid; grid-template-columns: 30px 45px 254px minmax(180px, 1fr) 164px 340px; gap: 16px; align-items: center;">
+                            <div class="flex justify-center"><input type="checkbox" class="w-3 h-3 rounded accent-primary-yellow cursor-pointer" id="selectAllScenes" /></div>
+                            <div class="flex items-center">ID</div>
+                            <div class="flex justify-center">Ảnh đầu / Ảnh cuối / Asset</div>
+                            <div class="flex justify-center">Mô tả</div>
+                            <div class="flex justify-center">Trạng thái</div>
+                            <div class="flex justify-center">Kết quả</div>
+                        </div>
+                        <div class="flex-1 overflow-y-auto overflow-x-hidden p-0 m-0" id="scenesContainer"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-[264px] border border-white/[0.05] rounded-2xl bg-surface-dark/60 backdrop-blur-md flex flex-col shrink-0 overflow-hidden shadow-2xl">
+                <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+                    <div class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-primary-yellow flex items-center justify-center text-white font-bold text-sm shadow-lg shrink-0">3</div>
+                        <h3 class="text-[15px] font-bold text-white">Nhật ký hoạt động</h3>
+                    </div>
+                    <div class="text-[9px] font-bold text-white/50 uppercase tracking-widest" id="logStatus">Hệ thống sẵn sàng</div>
+                </div>
+                <div class="flex-1 overflow-y-auto font-mono text-[12px] p-5 space-y-0 text-white/80 scrollbar-thin" id="logsContainer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="h-10 bg-surface-dark border-t border-border-color px-5 flex items-center justify-between shrink-0">
+        <div class="flex gap-8 text-[10px] font-mono text-white/60 tracking-[0.1em] items-center">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full" id="footerStatusDot"></span>
+                <span id="footerApiStatus">FLOW: CHƯA KẾT NỐI</span>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 bg-black/20 rounded border border-white/5">
+                <div class="w-1.5 h-1.5 rounded-full bg-primary-yellow" id="statusDot"></div>
+                <span class="text-[9px] font-mono text-white/40 uppercase" id="statusText">Chưa kết nối Flow</span>
+            </div>
+            <div class="hidden sm:block" id="runtimeDisplay">Thời gian chạy: 0h 0m</div>
+        </div>
+        <div class="text-[10px] font-mono text-white/60 uppercase tracking-[0.1em]" id="statsDisplay">Cảnh: 0 | Hoàn thành: 0 | Đang chạy: 0 | Chờ xuất: 0</div>
+    </footer>
+
+    <div class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center" id="previewModal">
+        <div class="bg-surface-dark rounded-lg p-4 max-w-4xl w-full mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold uppercase">Xem trước video</h3>
+                <button class="text-white/50 hover:text-white" id="closePreviewBtn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="aspect-video bg-black rounded overflow-hidden" id="previewContent"></div>
+        </div>
+    </div>
+
+    <script src="app.js?v=999"></script>
+</body>
+</html>
